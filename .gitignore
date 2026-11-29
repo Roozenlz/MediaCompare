@@ -1,0 +1,18 @@
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+
+# 示例素材的生成脚本产物
+assets/demo/frames_raw/
+assets/demo/_src.jpg
+assets/demo/*.wav
+
+# 临时
+*.log
+node_modules/

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media Compare · 图片 / 视频 处理前后对照</title>
+<meta name="description" content="本地运行的图片与视频处理前后对照工作台：图片叠加滑条对比，视频并排同步播放并独立控制音效。">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<!-- ================= 导航 ================= -->
+<nav class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+          <path d="M12 4v16"></path>
+          <path d="M7 9.5h1.5M7 13h1.5M15.5 9.5H17M15.5 13H17"></path>
+        </svg>
+      </span>
+      <span>Media Compare</span>
+      <small>v1.0 · 本地处理</small>
+    </a>
+    <div class="nav-links">
+      <a href="#workspace">对照台</a>
+      <a href="#guide">使用说明</a>
+      <a class="is-accent" href="#workspace">开始对照</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= Hero ================= -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <section class="hero-copy">
+      <h1><span>处理前后</span><span>一眼对照</span></h1>
+      <p class="hero-version">MEDIA COMPARE <span>图片滑条 · 视频同步</span></p>
+      <p class="hero-lead">
+        把处理前与处理后的素材放进同一个画面里看。两张图片重叠成一块，拖动分界线比对细节；
+        两段视频并排放置，同步播放，左右声轨可以单独开关。素材只留在本机，不会上传。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="#workspace">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"></path><path d="M7 9l5-5 5 5"></path><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
+          导入素材开始
+        </a>
+        <a class="btn btn--ghost-dark" href="#guide">了解对比方式</a>
+      </div>
+      <div class="trust-row">
+        <span>纯本地渲染</span>
+        <span>无需上传</span>
+        <span>支持拖放</span>
+      </div>
+    </section>
+
+    <section class="hero-panel" aria-label="对照效果示例">
+      <figure class="demo-cmp" data-demo-compare>
+        <div class="demo-cmp__head">
+          <span><i aria-hidden="true"></i>拖动分界线，比对细节</span>
+          <small>SAMPLE / 示例素材</small>
+        </div>
+        <div class="demo-cmp__frame">
+          <div class="demo-cmp__pic">
+            <img src="assets/demo/before.jpg" alt="处理前示例画面" width="1280" height="720" loading="lazy">
+            <img class="demo-cmp__after" src="assets/demo/after.jpg" alt="处理后示例画面" width="1280" height="720" loading="lazy">
+            <span class="cmp-line" aria-hidden="true"></span>
+            <span class="cmp-handle" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-4 6 4 6"></path><path d="M15 6l4 6-4 6"></path></svg>
+            </span>
+            <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="拖动比较示例素材处理前后">
+          </div>
+        </div>
+      </figure>
+    </section>
+  </div>
+</header>
+
+<main>
+  <!-- ================= 对照台 ================= -->
+  <section class="section" id="workspace">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Workspace</p>
+        <h2>对照台</h2>
+        <p class="muted">
+          左侧放处理前，右侧放处理后。两侧类型会决定对比方式：两张图片走叠加滑条，两段视频走并排同步。
+          也可以把文件直接拖到页面任意位置。
+        </p>
+      </div>
+
+      <!-- 导入槽 -->
+      <div class="slot-grid" id="slots">
+        <article class="slot" data-slot="a" data-kind="">
+          <div class="slot-head">
+            <span class="slot-tag"><b>A</b>处理前</span>
+            <span class="slot-meta-inline"></span>
+          </div>
+          <button class="slot-clear" type="button" aria-label="清空 A 侧素材">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+          </button>
+          <div class="slot-body" tabindex="0" role="button" aria-label="选择 A 侧（处理前）图片或视频">
+            <span class="slot-empty-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><circle cx="8.5" cy="10" r="1.4"></circle><path d="M21 16l-5-5-5.5 5.5L7 13l-4 4"></path></svg>
+            </span>
+            <span class="slot-empty-title">拖入或点击选择</span>
+            <span class="slot-empty-hint">支持 JPG / PNG / WebP / GIF 与 MP4 / WebM / MOV</span>
+          </div>
+          <div class="slot-preview" hidden></div>
+          <div class="slot-meta"></div>
+          <input class="slot-input" type="file" accept="image/*,video/*" hidden>
+        </article>
+
+        <div class="swap-col">
+          <button class="swap-btn" type="button" id="swapBtn" aria-label="交换左右两侧素材" title="交换两侧">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L4 7l3 3"></path><path d="M4 7h13"></path><path d="M17 20l3-3-3-3"></path><path d="M20 17H7"></path></svg>
+          </button>
+        </div>
+
+        <article class="slot" data-slot="b" data-kind="">
+          <div class="slot-head">
+            <span class="slot-tag"><b>B</b>处理后</span>
+          </div>
+          <button class="slot-clear" type="button" aria-label="清空 B 侧素材">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+          </button>
+          <div class="slot-body" tabindex="0" role="button" aria-label="选择 B 侧（处理后）图片或视频">
+            <span class="slot-empty-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><circle cx="8.5" cy="10" r="1.4"></circle><path d="M21 16l-5-5-5.5 5.5L7 13l-4 4"></path></svg>
+            </span>
+            <span class="slot-empty-title">拖入或点击选择</span>
+            <span class="slot-empty-hint">支持 JPG / PNG / WebP / GIF 与 MP4 / WebM / MOV</span>
+          </div>
+          <div class="slot-preview" hidden></div>
+          <div class="slot-meta"></div>
+          <input class="slot-input" type="file" accept="image/*,video/*" hidden>
+        </article>
+      </div>
+
+      <!-- 舞台 -->
+      <div class="stage" id="stage" data-view="empty" style="margin-top:26px">
+        <div class="stage-toolbar">
+          <div class="toolbar-title">
+            <span class="mode-pill" id="modePill" data-mode="none">等待素材</span>
+            <span class="toolbar-file" id="toolbarFile"></span>
+          </div>
+          <button class="btn btn--sm" type="button" id="btnLoadDemo" title="载入内置示例图片">示例图片</button>
+          <button class="btn btn--sm" type="button" id="btnLoadDemoVideo" title="载入内置示例视频">示例视频</button>
+          <button class="btn btn--sm" type="button" id="btnResetAll">清空全部</button>
+        </div>
+
+        <div class="stage-body">
+          <!-- 空态 -->
+          <div class="empty-state" id="emptyState">
+            <span class="info-cap" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M8 11l4 4 4-4"></path><path d="M3 17v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"></path></svg>
+            </span>
+            <h3>先把两段素材放进来</h3>
+            <p>图片 × 2 → 叠加滑条对比；视频 × 2 → 并排同步播放。只放一侧时会先单独预览，方便你确认选对文件。</p>
+          </div>
+
+          <!-- 单素材预览 -->
+          <div class="single-view" id="singleView">
+            <div class="single-shell">
+              <div class="single-screen" id="singleScreen"></div>
+              <div class="single-meta" id="singleMeta"></div>
+            </div>
+          </div>
+
+          <!-- 图片对比 -->
+          <div class="image-view">
+            <div class="cmp" id="cmp">
+              <div class="cmp-frame">
+                <div class="cmp-viewport" id="cmpViewport">
+                  <div class="cmp-stage" id="cmpStage">
+                    <div class="cmp-stage--low"><img id="cmpImgA" alt="处理前画面" draggable="false"></div>
+                    <div class="cmp-clip" id="cmpClip"><img id="cmpImgB" alt="处理后画面" draggable="false"></div>
+                  </div>
+                  <span class="cmp-line" aria-hidden="true"></span>
+                  <span class="cmp-handle" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-4 6 4 6"></path><path d="M15 6l4 6-4 6"></path></svg>
+                  </span>
+                  <span class="cmp-badge cmp-badge--a">A · 处理前</span>
+                  <span class="cmp-badge cmp-badge--b">B · 处理后</span>
+                  <input class="cmp-range" id="cmpRange" type="range" min="0" max="100" value="50" step="0.1" aria-label="拖动比较处理前后的画面">
+                </div>
+              </div>
+
+              <div class="cmp-foot">
+                <div class="side">
+                  <strong>A · 处理前</strong>
+                  <small id="cmpMetaA">—</small>
+                </div>
+                <div class="side side--b">
+                  <strong>B · 处理后</strong>
+                  <small id="cmpMetaB">—</small>
+                </div>
+              </div>
+
+              <div class="cmp-actions">
+                <button class="btn btn--sm" type="button" id="zoomOut" aria-label="缩小">−</button>
+                <span class="zoom-readout" id="zoomReadout">100%</span>
+                <button class="btn btn--sm" type="button" id="zoomIn" aria-label="放大">＋</button>
+                <button class="btn btn--sm" type="button" id="zoomFit">适应</button>
+                <button class="btn btn--sm" type="button" id="zoomActual">1:1 像素</button>
+                <button class="btn btn--sm" type="button" id="fitToggle" aria-pressed="false" title="两图比例不一致时用裁切对齐">裁切对齐</button>
+                <button class="btn btn--sm" type="button" id="scanBtn" aria-pressed="false" title="分界线自动来回移动">自动扫描</button>
+                <span class="cmp-hint">拖动分界线 · 空格 + 拖动平移 · 滚轮缩放</span>
+                <button class="btn btn--sm btn--icon" type="button" id="viewA" title="查看 A 原图">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"></path><path d="M9 6l-6 6 6 6"></path></svg> A
+                </button>
+                <button class="btn btn--sm btn--icon" type="button" id="viewB" title="查看 B 原图">B
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"></path><path d="M15 6l6 6-6 6"></path></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 视频对比 -->
+          <div class="video-view">
+            <div class="transport" id="transport">
+              <button class="play-btn" type="button" id="playBtn" aria-label="播放 / 暂停">
+                <svg class="icon-play" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"></path></svg>
+                <svg class="icon-pause" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.4" height="14" rx="1"></rect><rect x="13.6" y="5" width="3.4" height="14" rx="1"></rect></svg>
+              </button>
+
+              <div class="seek-wrap">
+                <input class="seek" id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="播放进度">
+                <span class="timecode" id="timecode">00:00 / 00:00</span>
+              </div>
+
+              <span class="sync-chip" id="syncChip" title="两轨时间差">同步 0ms</span>
+
+              <div class="transport-group" role="group" aria-label="播放速率">
+                <button class="seg" type="button" data-rate="0.25">0.25×</button>
+                <button class="seg" type="button" data-rate="0.5">0.5×</button>
+                <button class="seg" type="button" data-rate="1" aria-pressed="true">1×</button>
+                <button class="seg" type="button" data-rate="2">2×</button>
+              </div>
+
+              <div class="transport-group" role="group" aria-label="音轨快速切换">
+                <button class="seg" type="button" data-audio="a" title="只开 A 侧音效">仅 A</button>
+                <button class="seg" type="button" data-audio="b" title="只开 B 侧音效">仅 B</button>
+                <button class="seg" type="button" data-audio="both" title="两侧同时出声">双侧</button>
+                <button class="seg" type="button" data-audio="none" title="全部静音">静音</button>
+              </div>
+
+              <button class="btn btn--sm" type="button" id="loopBtn" aria-pressed="false">循环</button>
+              <button class="btn btn--sm" type="button" id="resyncBtn" title="让两轨回到同一时间点">重新同步</button>
+            </div>
+
+            <div class="video-grid">
+              <section class="vtrack" data-track="a">
+                <header class="vtrack-head">
+                  <div class="vtrack-title"><span class="tag">A</span><span id="vtTitleA">处理前</span></div>
+                </header>
+                <div class="vtrack-screen" id="vScreenA">
+                  <video id="videoA" playsinline preload="metadata" muted></video>
+                  <span class="vtrack-placeholder">A · 处理前</span>
+                </div>
+                <div class="vtrack-audio">
+                  <button class="mute-btn" type="button" data-mute="a" data-muted="true" aria-label="切换 A 侧音效" aria-pressed="true">
+                    <svg class="icon-sound" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9v6h3l5 4V5L8 9z"></path><path d="M17 9a4 4 0 0 1 0 6"></path></svg>
+                    <svg class="icon-muted" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9v6h3l5 4V5L8 9z"></path><path d="M17 9l4 6M21 9l-4 6"></path></svg>
+                  </button>
+                  <input class="vol" type="range" min="0" max="100" value="80" data-vol="a" aria-label="A 侧音量">
+                  <small data-volout="a">80</small>
+                </div>
+                <div class="offset-row">
+                  <label for="offsetA">起播偏移</label>
+                  <div class="stepper">
+                    <button type="button" data-offset="-100" data-track-off="a" aria-label="A 提前 100 毫秒">−</button>
+                    <output id="offsetA">0 ms</output>
+                    <button type="button" data-offset="100" data-track-off="a" aria-label="A 延后 100 毫秒">＋</button>
+                  </div>
+                </div>
+                <div class="vtrack-meta" id="vMetaA"></div>
+              </section>
+
+              <section class="vtrack" data-track="b">
+                <header class="vtrack-head">
+                  <div class="vtrack-title"><span class="tag">B</span><span id="vtTitleB">处理后</span></div>
+                </header>
+                <div class="vtrack-screen" id="vScreenB">
+                  <video id="videoB" playsinline preload="metadata" muted></video>
+                  <span class="vtrack-placeholder">B · 处理后</span>
+                </div>
+                <div class="vtrack-audio">
+                  <button class="mute-btn" type="button" data-mute="b" data-muted="true" aria-label="切换 B 侧音效" aria-pressed="true">
+                    <svg class="icon-sound" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9v6h3l5 4V5L8 9z"></path><path d="M17 9a4 4 0 0 1 0 6"></path></svg>
+                    <svg class="icon-muted" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9v6h3l5 4V5L8 9z"></path><path d="M17 9l4 6M21 9l-4 6"></path></svg>
+                  </button>
+                  <input class="vol" type="range" min="0" max="100" value="80" data-vol="b" aria-label="B 侧音量">
+                  <small data-volout="b">80</small>
+                </div>
+                <div class="offset-row">
+                  <label for="offsetB">起播偏移</label>
+                  <div class="stepper">
+                    <button type="button" data-offset="-100" data-track-off="b" aria-label="B 提前 100 毫秒">−</button>
+                    <output id="offsetB">0 ms</output>
+                    <button type="button" data-offset="100" data-track-off="b" aria-label="B 延后 100 毫秒">＋</button>
+                  </div>
+                </div>
+                <div class="vtrack-meta" id="vMetaB"></div>
+              </section>
+            </div>
+
+            <p class="transport-hint">
+              两段视频默认静音起播（浏览器策略），点开需要的那个喇叭即可。空格播放/暂停，← → 微调一帧，
+              M / N 切换 A / B 侧静音。素材载入后会先预热解码器，点播放时两轨同时起跑。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 说明 ================= -->
+  <section class="section section--tinted" id="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>三种放置方式，两种比对视图</h2>
+        <p class="muted">左右两侧的类型决定用哪种视图。视频以「同时起播」为准，播放中不做逐帧校正，避免 4K 素材被反复 seek 拖到卡顿。</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="info-card">
+          <span class="info-cap" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"></rect><path d="M12 4v16"></path></svg>
+          </span>
+          <h3>图片 × 2 · 叠加滑条</h3>
+          <p>两张图重叠在同一块画布上，分界线右侧显示 B。拖动分界线即可逐处比对；需要看细节时可以滚轮放大、空格拖动平移，或切到 1:1 像素模式。</p>
+          <ul class="kbd-list">
+            <li><kbd>拖动</kbd> 移动分界</li>
+            <li><kbd>滚轮</kbd> 缩放</li>
+            <li><kbd>空格</kbd> + 拖动 平移</li>
+          </ul>
+        </article>
+
+        <article class="info-card">
+          <span class="info-cap" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="9" height="14" rx="2"></rect><rect x="13" y="5" width="9" height="14" rx="2"></rect><path d="M9 12h6"></path></svg>
+          </span>
+          <h3>视频 × 2 · 并排同步</h3>
+          <p>左右并排，按各自比例完整显示，共用一套播放控制。两条轨先预热解码器再同时起播，起播差通常在 10ms 以内；播放过程中不再干预视频，4K 素材也不会卡顿。两侧音轨各自独立。</p>
+          <ul class="kbd-list">
+            <li><kbd>空格</kbd> 播放 / 暂停</li>
+            <li><kbd>M</kbd> / <kbd>N</kbd> 静音切换</li>
+            <li><kbd>←</kbd> <kbd>→</kbd> 微调一帧</li>
+          </ul>
+        </article>
+
+        <article class="info-card">
+          <span class="info-cap" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><path d="M12 16h.01"></path></svg>
+          </span>
+          <h3>只放一侧 · 单素材预览</h3>
+          <p>只放一段素材时会先单独预览，确认选对文件再补齐另一侧。两侧类型不一致（一边图片一边视频）不会进入对比，会有提示。</p>
+          <ul class="kbd-list">
+            <li><kbd>拖放</kbd> 页面任意位置</li>
+            <li><kbd>双文件</kbd> 按文件名排序</li>
+            <li><kbd>本地</kbd> 不上传</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= 页脚 ================= -->
+<footer class="site-footer">
+  <div class="wrap footer-layout">
+    <div>
+      <p class="footer-wordmark">Media <em>Compare</em></p>
+      <small>所有素材只在浏览器本地解码，不经过服务器。</small>
+    </div>
+    <small>拖放即用 · 单文件页面 · 建议用 Chromium 内核浏览器打开</small>
+  </div>
+</footer>
+
+<!-- 拖放遮罩 -->
+<div class="drop-veil" id="dropVeil" aria-hidden="true">
+  <div class="drop-veil-inner">
+    松手放入素材
+    <small>放一个文件进空槽预览；同时放两个会按文件名排序，自动分到左右两侧</small>
+  </div>
+</div>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="查看原图">
+  <button class="lightbox-close" type="button" id="lightboxClose" aria-label="关闭">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+  </button>
+  <img id="lightboxImg" alt="">
+  <p class="lightbox-cap" id="lightboxCap"></p>
+</div>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
