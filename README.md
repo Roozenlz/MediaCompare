@@ -176,6 +176,18 @@ MediaCompare/
 建议 Chromium 内核（Chrome / Edge）最新版。Safari、Firefox 基础功能可用，
 但 HEVC 支持取决于系统。
 
+## 部署
+
+推送到 `main` 即自动部署，无需手动操作：
+
+```
+git push
+```
+
+`.github/workflows/deploy.yml` 会构建并发布站点，约 20 秒完成。
+也可以在 [Actions](https://github.com/Roozenlz/MediaCompare/actions/workflows/deploy.yml)
+页面手动触发 `workflow_dispatch`。
+
 ## 许可证
 
 [MIT](LICENSE)
