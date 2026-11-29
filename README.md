@@ -9,7 +9,7 @@
 
 纯前端 · 无后端 · 素材不出本机
 
-[**▶ 在线使用**](https://roozenlz.github.io/MediaCompare/) · [功能介绍](#功能) · [使用说明](#使用说明) · [技术细节](#技术细节)
+[**▶ 在线使用**](https://blog.roozen.top/MediaCompare/) · [功能介绍](#功能) · [使用说明](#使用说明) · [技术细节](#技术细节)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-193d32.svg)](LICENSE)
 [![No dependencies](https://img.shields.io/badge/dependencies-0-193d32.svg)](#技术细节)
@@ -74,7 +74,7 @@ Media Compare 把这两件事都做进一个本地页面里，双击打开就能
 
 ### 在线使用
 
-直接打开 **[roozenlz.github.io/MediaCompare](https://roozenlz.github.io/MediaCompare/)**，无需安装。
+直接打开 **[blog.roozen.top/MediaCompare](https://blog.roozen.top/MediaCompare/)**，无需安装。
 
 ### 本地使用
 
